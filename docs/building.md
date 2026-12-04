@@ -238,8 +238,8 @@ Output, in `firmware/bootloader/build/<board>/` (`xbx_controller`,
 
 ## Configurator
 
-Run from source: `python3 tools/configurator/xbx-config.py` (Windows:
-`python`). One-file build:
+Run from source: `python3 tools/configurator/xbx-config.py --gui` (Windows:
+`python`; a command instead of `--gui` for the CLI). One-file build:
 
 ```sh
 tools/configurator/build.sh             # Current OS

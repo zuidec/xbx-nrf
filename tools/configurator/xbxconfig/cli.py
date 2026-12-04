@@ -339,7 +339,7 @@ def level(s):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="xbx-config", description="xbx-nrf configurator "
-                                 "(no command: the window)")
+                                 "(--gui, or no command when not run from a terminal: the window)")
     ap.add_argument("-d", "--device", choices=("controller", "dongle"),
                     help="which device (default: the first found)")
     sub = ap.add_subparsers(dest="cmd", required=True)

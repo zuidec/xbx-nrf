@@ -37,9 +37,10 @@ source or as one Linux file ([Building](#building)). Steps:
 ## App
 
 Code: `tools/configurator/`, one code base for every OS. **Linux first.**
-Run from source: `python3 tools/configurator/xbx-config.py` (the window), or
-with a command for the CLI (`--help`). Files the app writes onto the user's
-system (e.g. the udev rule) are kept as the real files in
+Run from source: `python3 tools/configurator/xbx-config.py --gui` (the
+window), or with a command for the CLI (`--help`). With neither, a terminal
+gets the help and a double-click opens the window. Files the app writes onto
+the user's system (e.g. the udev rule) are kept as the real files in
 `tools/configurator/files/`, exactly as installed; `build.sh` bundles them,
 so fixing one means editing that file.
 
