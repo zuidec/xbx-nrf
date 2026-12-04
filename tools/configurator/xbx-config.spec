@@ -36,4 +36,7 @@ with open(notices_file, "wb") as f:
 a.datas.append((os.path.join("files", "THIRD-PARTY-NOTICES.txt"), notices_file, "DATA"))
 
 pyz = PYZ(a.pure)
-exe = EXE(pyz, a.scripts, a.binaries, a.datas, [], name=name, console=True, upx=False)
+# console: the same file is the CLI. Windows: hide the console the .exe opened
+# itself (a double-click opens the window); one it was run from stays.
+exe = EXE(pyz, a.scripts, a.binaries, a.datas, [], name=name, console=True,
+          hide_console="hide-early" if sys.platform == "win32" else None, upx=False)

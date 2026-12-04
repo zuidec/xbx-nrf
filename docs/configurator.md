@@ -120,7 +120,8 @@ Ctrl+C. The app then goes on to check whether the device restarted.
   each (CLI `install-udev`, `install-sdl-mapping`).
 - **macOS:** unsigned: right-click → Open the first time.
 - **Windows:** no driver needed. The `.exe` from CI (below) connects to both
-  devices (tested on Windows and under Wine).
+  devices (tested on Windows and under Wine). A double-click hides its
+  console after a brief flash; run from a terminal, the CLI prints there.
 - **Uninstall:** File → Remove installed files (CLI `uninstall`) removes what
   the app put on the system: `settings.toml` if there is one, and on Linux
   the udev rule and SDL mapping files; your own themes stay. Then delete the
