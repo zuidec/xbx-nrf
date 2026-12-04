@@ -119,8 +119,8 @@ Ctrl+C. The app then goes on to check whether the device restarted.
 - **Install:** File → Install files offers what's missing, one checkbox
   each (CLI `install-udev`, `install-sdl-mapping`).
 - **macOS:** unsigned: right-click → Open the first time.
-- **Windows:** no driver needed. The `.exe` from CI (below) runs under Wine
-  and connects to both devices; not yet tested on Windows itself.
+- **Windows:** no driver needed. The `.exe` from CI (below) connects to both
+  devices (tested on Windows and under Wine).
 - **Uninstall:** File → Remove installed files (CLI `uninstall`) removes what
   the app put on the system: `settings.toml` if there is one, and on Linux
   the udev rule and SDL mapping files; your own themes stay. Then delete the
@@ -155,14 +155,16 @@ ending in `.1` reads as a man page to file managers, which then won't run it.
 |---|---|---|
 | `build.sh --release` (Linux) | `xbx-config-0.2.2-linux-x86_64` | Debian 12 (glibc 2.36) and newer: built in a Debian 12 container |
 | `build.sh` (Linux) | `xbx-config-0.2.2-linux-x86_64-local` | This system and any with the same or newer glibc |
+| `build.sh --windows` (Linux) | `xbx-config-0.2.2-windows-x86_64.exe` | Windows: built with Windows Python under Wine, in a container |
 | `build.sh` (Windows, macOS) | `xbx-config-0.2.2-windows-x86_64.exe`, `xbx-config-0.2.2-macos-arm64` | That OS |
 
 - Needs Python 3 with tkinter and venv, and `objdump` on Linux; `--release`
-  needs only podman or docker. It checks first and lists what's missing.
+  needs only podman or docker, `--windows` only podman. It checks first and
+  lists what's missing.
 - PyInstaller is pinned in `requirements-build.txt` and installed into the
   build's own venv. `-p` starts the venv over and deletes earlier versions
   of the same file (same OS, CPU and kind); other builds in `output/` stay.
-  The bundle's contents: `xbx-config.spec`; the container: `Containerfile`.
+  The bundle's contents: `xbx-config.spec`; the containers: `containers/`.
 - Linux: fontconfig and freetype aren't bundled; the system's are used (a
   bundled older fontconfig warns about newer config files).
 - Third-party notices: `notices.py`, run by the spec, makes them from what
@@ -173,9 +175,13 @@ ending in `.1` reads as a man page to file managers, which then won't run it.
   next to it in `output/`. A Windows DLL without a notice stops the build;
   `-local` builds carry only a pointer to the releases.
 - PyInstaller doesn't cross-build: each OS and CPU builds its own. Linux
-  tested. Windows: the GitHub Actions workflow
-  (`.github/workflows/configurator-windows.yml`) runs `build.sh` in Git Bash
-  and attaches the `.exe` to the run. macOS later.
+  tested. Windows: `--windows` runs Windows Python 3.11.9 under Wine
+  (`containers/windows.Containerfile`; rootless podman, since Wine's prefix
+  belongs to the container's root). The Forgejo workflow
+  (`.forgejo/workflows/configurator-windows.yml`) runs `build.sh` in the same
+  image, built once in the runner's Docker, and attaches the `.exe` to the
+  run. The GitHub mirror keeps the Git Bash workflow in `.github/workflows/`.
+  macOS later.
 
 ## USB channel
 

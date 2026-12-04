@@ -159,8 +159,17 @@ fi
 
 echo "configurator $version -> $out/$name"
 
-XBX_BUILD_NAME="$name" XBX_BUILD_KIND="$kind" "${vpy[@]}" -m PyInstaller --noconfirm --clean --log-level WARN \
-	--distpath "$out" --workpath "$work" "$here/xbx-config.spec"
+pyinstaller() {
+	XBX_BUILD_NAME="$name" XBX_BUILD_KIND="$kind" "${vpy[@]}" -m PyInstaller --noconfirm --clean --log-level WARN \
+		--distpath "$out" --workpath "$work" "$here/xbx-config.spec"
+}
+if $wine; then
+	# Wine's C runtime (UCRT) DLLs aren't files PyInstaller can find: it warns
+	# for each. Windows 10+ has them, so PyInstaller leaves them out there too.
+	{ pyinstaller 2>&1 1>&3 | { grep -v "could not resolve 'api-ms-win-" || true; } >&2; } 3>&1
+else
+	pyinstaller
+fi
 
 ext=""
 [ "$os" = windows ] && ext=".exe" # PyInstaller adds it

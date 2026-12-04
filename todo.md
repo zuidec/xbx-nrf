@@ -95,13 +95,12 @@ test
 - [ ] Triggers: stops, remapping, hair trigger.
 
 ### Configurator
-- [ ] Windows and macOS builds (on those systems; `hidapi` path untested).
+- [x] Windows build: under Wine (`build.sh --windows`, Forgejo CI); the
+      `.exe` connects to the controller and the dongle on Windows.
+- [ ] macOS build (on macOS; `hidapi` path tested on Windows only).
 - [ ] Save a device's settings to a file, and load them onto a device from
       one (backup, or the same setup on another device; calibration belongs
       to its sticks, so maybe not that).
-- [ ] Docs for the Wine build, once it works in Forgejo CI:
-      `build.sh --windows` and the `.exe` from Forgejo (`docs/building.md`,
-      `docs/configurator.md`), and `containers/` (was `Containerfile`).
 ---
 
 ## Future / v2

@@ -53,7 +53,7 @@ compiler. The bootloader also needs the Arm GNU Toolchain and `make`.
 | `make` | bootloader | `make` |
 | Python 3 with tkinter and venv | configurator | `python3`, `python3-tk`, `python3-venv` |
 | `objdump` | configurator build | `binutils` |
-| podman or docker | configurator `--release` build | `podman` |
+| podman or docker | configurator `--release` build (`--windows`: podman only) | `podman` |
 
 1. Code, SDK and toolchain (a few GB, into `~/ncs/`):
    ```sh
@@ -244,6 +244,7 @@ Run from source: `python3 tools/configurator/xbx-config.py` (Windows:
 ```sh
 tools/configurator/build.sh             # Current OS
 tools/configurator/build.sh --release   # Linux release (in a container)
+tools/configurator/build.sh --windows   # Windows .exe on Linux (Wine, podman)
 ```
 
 Output, in `tools/configurator/output/`: `xbx-config-<version>-<os>-<cpu>`
@@ -282,8 +283,8 @@ matching numbers.
   `THIRD-PARTY-NOTICES-firmware.txt`. Configurator: its build writes
   `<file>-THIRD-PARTY-NOTICES.txt` next to the binary (the same text is in
   Help → About). The Windows `.exe` comes from the Configurator (Windows)
-  workflow (Actions → Run workflow). The notes link the tag as the source
-  (MPL-2.0).
+  workflow on Forgejo (Actions → Run workflow) or `build.sh --windows`. The
+  notes link the tag as the source (MPL-2.0).
 - **Bootloader revision:** bump `REVISION` for any change to our board files
   or a fix; a new upstream tag sets `UPSTREAM` and `REVISION = 1`. It shows
   in the drive's `INFO_UF2.TXT` (`UF2 Bootloader 0.11.0-xbx.1`).
