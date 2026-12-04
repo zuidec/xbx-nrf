@@ -99,6 +99,9 @@ test
 - [ ] Save a device's settings to a file, and load them onto a device from
       one (backup, or the same setup on another device; calibration belongs
       to its sticks, so maybe not that).
+- [ ] Docs for the Wine build, once it works in Forgejo CI:
+      `build.sh --windows` and the `.exe` from Forgejo (`docs/building.md`,
+      `docs/configurator.md`), and `containers/` (was `Containerfile`).
 ---
 
 ## Future / v2

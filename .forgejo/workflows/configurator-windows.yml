@@ -1,0 +1,31 @@
+# Windows configurator build: build.sh under Wine, in the image from
+# tools/configurator/containers/windows.Containerfile. The runner doesn't build
+# it: build it in the runner's Docker once, and again when the file changes:
+#   docker compose exec -T docker-in-docker docker build \
+#     -t xbx-config-build:windows - < windows.Containerfile
+# The .exe and its third-party notices are attached to the run.
+# .github/workflows/ has the GitHub mirror's version.
+name: Configurator (Windows)
+
+on:
+  workflow_dispatch: # manual only: "Run workflow" (Actions tab)
+
+jobs:
+  build:
+    runs-on: docker
+    container:
+      image: xbx-config-build:windows
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: tools/configurator/build.sh
+      - uses: actions/upload-artifact@v3 # Forgejo's artifacts follow v3
+        with:
+          name: xbx-config-windows
+          path: |
+            tools/configurator/output/*.exe
+            tools/configurator/output/*-THIRD-PARTY-NOTICES.txt
+          if-no-files-found: error
