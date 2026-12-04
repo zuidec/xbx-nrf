@@ -25,6 +25,8 @@ tags:
 - [ ] Next rev (controller): move J3 (debug UART) closer to J1 (SWD); one
       side of it collides with the chassis.
 
+test
+
 ---
 
 ## Firmware
